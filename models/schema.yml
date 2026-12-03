@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: Staging model for raw transaction data
+    columns:
+      - name: transaction_id
+        description: Unique transaction identifier
+      - name: account_id
+        description: Account identifier
+      - name: amount
+        description: Transaction amount
+      - name: transaction_date
+        description: Date of transaction
+
+  - name: fact_fraud_events
+    description: Mart model with fraud flagged events
+    columns:
+      - name: transaction_id
+      - name: account_id
+      - name: risk_score
+      - name: is_fraud
+
+  - name: dim_addresses
+    description: Dimension model for address data
+    columns:
+      - name: address_id
+      - name: account_id
