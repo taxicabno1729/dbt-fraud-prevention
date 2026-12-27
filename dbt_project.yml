@@ -2,6 +2,8 @@ name: 'dbt_fraud_prevention'
 version: '1.0.0'
 config-version: 2
 
+# Local, credential-free profile: a single DuckDB file built from synthetic
+# seed fixtures. See README for how to point this at a real warehouse.
 profile: 'dbt_fraud_prevention'
 
 model-paths: ["models"]
@@ -22,21 +24,8 @@ models:
       +materialized: view
     mart:
       +materialized: table
-      +partition_by:
-        field: transaction_date
-        data_type: date
-      +cluster_by: ["account_id", "is_fraud"]
 
 vars:
-  # Override these in profiles.yml or dbt run --vars
+  # Thresholds used by the staging model; override with --vars if needed.
   fraud_threshold: 0.5
   high_risk_threshold: 0.8
-
-seeds:
-  dbt_fraud_prevention:
-    +column_types:
-      transaction_id: string
-      account_id: string
-      amount: numeric
-      transaction_date: date
-      is_fraud: boolean

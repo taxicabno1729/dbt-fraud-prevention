@@ -2,27 +2,56 @@ version: 2
 
 models:
   - name: stg_transactions
-    description: Staging model for raw transaction data
+    description: Staging model for raw transaction data with risk bands.
     columns:
       - name: transaction_id
         description: Unique transaction identifier
+        data_tests:
+          - unique
+          - not_null
       - name: account_id
         description: Account identifier
+        data_tests:
+          - not_null
       - name: amount
         description: Transaction amount
+        data_tests:
+          - not_null
       - name: transaction_date
         description: Date of transaction
+        data_tests:
+          - not_null
+      - name: risk_score
+        data_tests:
+          - not_null
+      - name: risk_band
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["low", "medium", "high"]
 
   - name: fact_fraud_events
     description: Mart model with fraud flagged events
     columns:
       - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
       - name: account_id
+        data_tests:
+          - not_null
       - name: risk_score
-      - name: is_fraud
+        data_tests:
+          - not_null
 
-  - name: dim_addresses
-    description: Dimension model for address data
+  - name: dim_accounts
+    description: Dimension model for account-level activity and fraud summaries
     columns:
-      - name: address_id
       - name: account_id
+        data_tests:
+          - unique
+          - not_null
+      - name: tx_count
+        data_tests:
+          - not_null

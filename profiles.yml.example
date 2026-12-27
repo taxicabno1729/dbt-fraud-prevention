@@ -1,13 +1,21 @@
+# Local, credential-free DuckDB profile (used by `dbt build --profiles-dir .`).
+# The committed profiles.yml is this file; copy here if you want to customise.
 dbt_fraud_prevention:
   target: dev
   outputs:
     dev:
-      type: snowflake
-      account: <YOUR_ACCOUNT>
-      user: <YOUR_USERNAME>
-      password: <YOUR_PASSWORD>
-      role: <YOUR_ROLE>
-      warehouse: <YOUR_WAREHOUSE>
-      database: <YOUR_DATABASE>
-      schema: <YOUR_SCHEMA>
-      threads: 4
+      type: duckdb
+      path: target/fraud_prevention.duckdb
+      threads: 1
+
+# Example production warehouse target (replace placeholders and credentials):
+#    prod:
+#      type: snowflake
+#      account: <YOUR_ACCOUNT>
+#      user: <YOUR_USERNAME>
+#      password: "{{ env_var('DBT_PASSWORD') }}"
+#      role: <YOUR_ROLE>
+#      warehouse: <YOUR_WAREHOUSE>
+#      database: <YOUR_DATABASE>
+#      schema: <YOUR_SCHEMA>
+#      threads: 4
